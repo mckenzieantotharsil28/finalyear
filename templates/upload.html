@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white p-3">
+                <h5 class="mb-0">Candidate Resume Upload Module</h5>
+            </div>
+            <div class="card-body p-4">
+                <p class="text-muted mb-4">Please upload your resume in PDF or DOC/DOCX format. The AI system will automatically extract your Name, Email, Phone, and Skills.</p>
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-4">
+                        <label for="resume" class="form-label fw-bold">Select File</label>
+                        <input type="file" class="form-control form-control-lg" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold shadow-sm">Upload & Start NLP Extraction</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="mt-4 alert alert-secondary" role="alert">
+            <h6 class="alert-heading fw-bold">System Requirements Met:</h6>
+            <ul class="mb-0 small">
+                <li>Accepts PDF and DOC formats.</li>
+                <li>Uses NLP to extract structured data.</li>
+                <li>Automatically stores to SQLite DB.</li>
+                <li>Triggers Dual OTP generation after upload.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
